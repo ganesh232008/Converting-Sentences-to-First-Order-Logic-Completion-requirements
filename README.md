@@ -1,0 +1,1 @@
+# Converting-Sentences-to-First-Order-Logic-Completion-requirements
