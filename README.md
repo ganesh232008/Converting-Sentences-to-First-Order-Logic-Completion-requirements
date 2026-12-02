@@ -31,13 +31,7 @@ To write and execute a Python program that converts the given English statements
 ## Program Code 
 
 ```python
-# Workshop 2: Converting Sentences to First Order Logic (FOL)
-
-# 1. Domain Definition
 subjects = ["English", "Math", "Science"]
-
-# Knowledge Base: {Student_ID: {Subject: Status}}
-# S1-S20: Failed all subjects | S21-S25: Passed all subjects | S26-S35: Passed Math & Science
 knowledge_base = {}
 
 for i in range(1, 21):
@@ -49,38 +43,29 @@ for i in range(21, 26):
 for i in range(26, 36):
     knowledge_base[f"S{i}"] = {"English": "Failed", "Math": "Passed", "Science": "Passed"}
 
-
-# 2. Predicate Functions
 def passed(student, subject):
     return knowledge_base[student][subject] == "Passed"
 
 def failed(student, subject):
     return knowledge_base[student][subject] == "Failed"
 
-
-# 3. FOL Verification Functions
-# Statement 1: Two students failed in English
 def fol_statement_1():
     matching = [s for s in knowledge_base if failed(s, "English")]
     return len(matching) >= 2
 
-# Statement 2: Five students passed in all subjects
 def fol_statement_2():
     matching = [s for s in knowledge_base if all(passed(s, sub) for sub in subjects)]
     return len(matching) >= 5
 
-# Statement 3: Fifteen students passed in Math
 def fol_statement_3():
     matching = [s for s in knowledge_base if passed(s, "Math")]
     return len(matching) >= 15
 
-# Statement 4: Twenty students failed in all subjects
+
 def fol_statement_4():
     matching = [s for s in knowledge_base if all(failed(s, sub) for sub in subjects)]
     return len(matching) >= 20
 
-
-# 4. Display Input Sentences, FOL Expressions, and Verification
 statements = [
     (
         "1. Two students failed in English.",
@@ -109,9 +94,8 @@ for sentence, fol, status in statements:
     print(f"Sentence : {sentence}")
     print(f"FOL      : {fol}")
     print(f"Verified : {status}\n")
+
 ```
-
-
 
 ## Output
 <img width="1242" height="352" alt="image" src="https://github.com/user-attachments/assets/adf170d8-524a-429b-97e5-041ca4eecb91" />
